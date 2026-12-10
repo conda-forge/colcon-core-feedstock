@@ -14,7 +14,7 @@ source:
 
 build:
   number: 0
-  script: ${{ PYTHON }} -m pip install . -vv
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   noarch: python
   python:
     entry_points:
@@ -30,6 +30,7 @@ requirements:
     - coloredlogs
     - distlib
     - empy
+    - packaging
     - pytest
     - pytest-cov
     - pytest-repeat
@@ -42,7 +43,9 @@ tests:
       imports:
         - colcon
         - colcon_core
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - script:
       - colcon --help
 
