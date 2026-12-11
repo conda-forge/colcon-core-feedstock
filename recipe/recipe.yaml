@@ -1,6 +1,6 @@
 context:
   name: colcon-core
-  version: "0.21.3"
+  version: "0.21.4"
 
 package:
   name: ${{ name|lower }}
@@ -8,13 +8,13 @@ package:
 
 source:
   url: https://github.com/colcon/${{ name }}/archive/${{ version }}.tar.gz
-  sha256: 963b5ed03b1bf3b96ff1bfdd56f5ad43a925209f8a6adb9c4a40432fa5ebe4c9
+  sha256: 0f89dbe894692e482d3d6ec0a4cd0fdedd470f7bfa1b6180751ee60821ccab7b
   patches:
     - patches/fix_conda_prefix_util_guard.patch
 
 build:
   number: 0
-  script: ${{ PYTHON }} -m pip install . -vv
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   noarch: python
   python:
     entry_points:
@@ -30,6 +30,7 @@ requirements:
     - coloredlogs
     - distlib
     - empy
+    - packaging
     - pytest
     - pytest-cov
     - pytest-repeat
@@ -42,7 +43,9 @@ tests:
       imports:
         - colcon
         - colcon_core
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - script:
       - colcon --help
 
